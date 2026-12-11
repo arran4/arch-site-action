@@ -12,4 +12,4 @@ while IFS= read -r -d '' recipe; do
     --mount "type=bind,src=$dir,dst=/recipe,readonly" \
     archlinux:base-devel bash -euc 'work=$(mktemp -d); cp -R /recipe/. "$work/"; cd "$work"; makepkg --printsrcinfo' \
     > "$meta/$relative/.SRCINFO"
-done < <(find "$root" -path "$root/.git" -prune -o -path "$root/.github" -prune -o -type f -name PKGBUILD -print0)
+done < <(find "$root" -path "$root/.git" -prune -o -path "$root/.github" -prune -o -path "$root/public" -prune -o -path "$root/node_modules" -prune -o -type f -name PKGBUILD -print0)

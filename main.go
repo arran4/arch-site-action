@@ -8,12 +8,17 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"os/exec"
+	"strings"
 	"path/filepath"
 	"sort"
 )
 
 //go:embed site.html
 var templates embed.FS
+
+//go:embed extract.sh
+var extractScript string
 
 func run(args []string, stderr io.Writer) error {
 	flags := flag.NewFlagSet("generate", flag.ContinueOnError)
@@ -27,6 +32,21 @@ func run(args []string, stderr io.Writer) error {
 	title := flags.String("title", "", "site title override")
 	if err := flags.Parse(args); err != nil {
 		return err
+	}
+	if *meta == "" {
+		dir, err := os.MkdirTemp("", "arch-site-metadata-")
+		if err != nil {
+			return err
+		}
+		defer os.RemoveAll(dir)
+		cmd := exec.Command("bash", "-s", "--", *root, dir)
+		cmd.Stdin = strings.NewReader(extractScript)
+		cmd.Stdout = stderr
+		cmd.Stderr = stderr
+		if err := cmd.Run(); err != nil {
+			return fmt.Errorf("extract PKGBUILD metadata: %w", err)
+		}
+		*meta = dir
 	}
 	files, err := generate(os.DirFS(*root), os.DirFS(*meta), templates, Site{
 		Title: *title, Repository: *repo, Ref: *ref, BaseURL: *base, Kind: kind,
