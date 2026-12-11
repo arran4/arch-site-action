@@ -1,1 +1,27 @@
 # arch-site-action
+
+Generate a searchable, static Arch PKGBUILD recipe catalogue with Go templates. Individual package/version pages, native metadata, source and recipe links, install/update/remove commands, JSON and sitemap. No external search service. This is not a package server.
+
+## GitHub Actions
+
+Check out your package collection, then invoke the action on Ubuntu:
+
+~~~yaml
+- uses: actions/checkout@v7
+  with:
+    persist-credentials: false
+- uses: arran4/arch-site-action@v0.1.0
+- uses: actions/upload-pages-artifact@v5
+  with:
+    path: public
+~~~
+
+Use `actions/deploy-pages` in a separate job with Pages and ID-token write permissions, restricted to the default branch. For pull requests, use `actions/upload-artifact` for previews. Set Pages source to GitHub Actions. The action itself does not deploy.
+
+Inputs: `source` (default .), `output` (empty workspace directory, default public), `repository`, `ref`, `base-url`, `title`. Source links default to the caller's commit. Override base-url for custom domains. Use a new output directory each run.
+
+Arch uses native makepkg --printsrcinfo in an unprivileged, network-disabled, read-only Arch container. This still evaluates PKGBUILD shell code: only trusted recipes should be used. Split packages are supported. Checksums and file metadata are declared recipe data, not claims of independently verified installed contents. Only versions present in the checkout are listed; Git history is not reconstructed. The README remains the authoritative getting-started documentation.
+
+## Development
+
+Run `go test ./...`. CI generates a preview against the corresponding arran4 package collection. The first successful main build publishes v0.1.0.
