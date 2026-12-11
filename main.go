@@ -9,9 +9,9 @@ import (
 	"io/fs"
 	"os"
 	"os/exec"
-	"strings"
 	"path/filepath"
 	"sort"
+	"strings"
 )
 
 //go:embed site.html
