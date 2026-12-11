@@ -29,6 +29,20 @@ pkgname = test-extra
 			t.Errorf("missing %s", name)
 		}
 	}
+	for name, content := range files {
+		if !strings.HasSuffix(name, ".html") {
+			continue
+		}
+		for _, want := range []string{
+			`href="https://github.com/arran4/arch-site-action"`,
+			`href="https://github.com/arran4/arch-site-action#quick-start"`,
+			`href="https://github.com/example/packages/tree/abc"`,
+		} {
+			if !strings.Contains(string(content), want) {
+				t.Errorf("%s: missing footer link %s", name, want)
+			}
+		}
+	}
 	page := string(files["packages/test/1.2-3/index.html"])
 	if strings.Contains(page, "<script>alert(1)</script>") || !strings.Contains(page, "sha256sums_x86_64") || !strings.Contains(page, "https://github.com/example/test") {
 		t.Fatal("incorrect render")
