@@ -22,7 +22,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-go@v6
+    - uses: actions/setup-go@v7
       with:
         go-version-file: ${{ github.action_path }}/go.mod
         cache: false
@@ -45,4 +45,4 @@ runs:
         trap 'rm -rf "$meta"' EXIT
         bash "$GITHUB_ACTION_PATH/extract.sh" "$root" "$meta"
         cd "$GITHUB_ACTION_PATH"
-        go run . -repo "$root" -metadata "$meta" -output "$out" -templates "$GITHUB_ACTION_PATH" -repository "$REPOSITORY" -ref "$REF" -base-url "$BASE_URL" -title "$TITLE"
+        go run . -repo "$root" -metadata "$meta" -output "$out" -repository "$REPOSITORY" -ref "$REF" -base-url "$BASE_URL" -title "$TITLE"
