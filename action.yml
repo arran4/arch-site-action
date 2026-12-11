@@ -1,5 +1,8 @@
-name: Arch package catalogue
-description: Generate a searchable static package recipe catalogue for GitHub Pages
+name: Arch Linux package catalogue
+description: Generate a searchable static catalogue for Arch Linux PKGBUILD recipes.
+branding:
+  icon: package
+  color: blue
 inputs:
   repository:
     description: Public source repository URL
